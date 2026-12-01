@@ -750,14 +750,6 @@ img, video, iframe {
     border-radius: 1rem !important;
     padding: 0.75rem 1rem !important;
   }
-}
-
-@media (max-width: 900px) {
-  .loyals-lightbox-close {
-    top: 0.5rem !important;
-    right: 0.5rem !important;
-  }
-}
 
   /* Mobile menu compact spacing */
   .mobile-nav-links {
@@ -772,6 +764,86 @@ img, video, iframe {
   .mobile-nav-donate-btn {
     margin-top: 1rem !important;
     padding: 0.85rem 1.25rem !important;
+  }
+
+  /* Hero badge icon should not squish on narrow screens */
+  .hero-stagger-badge svg {
+    flex-shrink: 0;
+  }
+
+  /* Form cards & donate tiers comfortable padding on mobile */
+  #volunteer .p-7,
+  #contact .p-7 {
+    padding: 1.25rem !important;
+  }
+
+  .tier-option {
+    padding: 1.15rem !important;
+  }
+
+  /* Touch-friendly modal close buttons & video modal height */
+  .modal-card-custom > button[onclick*="close"] {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #modalAcademyVideo video {
+    max-height: 70dvh;
+  }
+
+  /* Smooth native horizontal swipe for highlight & gallery tracks */
+  .highlight-scroll-track,
+  .loyals-gallery-track {
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+  }
+
+  .highlight-card,
+  .loyals-gallery-card {
+    scroll-snap-align: start;
+  }
+
+  /* Footer mobile spacing & touch targets */
+  footer > div {
+    padding-top: 2.75rem !important;
+    padding-bottom: 2.75rem !important;
+  }
+
+  footer ul button,
+  footer ul a {
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+/* Fix donation modal 2-col layout stacking on tablet & mobile */
+@media (max-width: 768px) {
+  .donate-modal-layout {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 1.25rem !important;
+  }
+
+  .donate-modal-form-col {
+    width: 100% !important;
+    flex: 1 1 auto !important;
+  }
+}
+
+@media (max-width: 900px) {
+  .loyals-lightbox-close {
+    top: 0.5rem !important;
+    right: 0.5rem !important;
+  }
+}
+
+@media (max-width: 480px) {
+  #modalDonate .grid-cols-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
 }
 
@@ -801,10 +873,8 @@ img, video, iframe {
     padding: 0.55rem 0.65rem 0.55rem 0 !important;
   }
 
-  #modalDonate .grid-cols-4 {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  }
-
+  .festival-hero .flex-wrap > button,
+  .festival-hero .flex-wrap > a,
   .festival-closing-banner .flex-wrap > button,
   .festival-closing-banner .flex-wrap > a {
     width: 100%;
@@ -823,13 +893,13 @@ img, video, iframe {
 /* Ensure content is never obscured by the fixed header on inner pages */
 main.page-main,
 main {
-  padding-top: 5.5rem !important;
+  padding-top: 4.25rem !important;
 }
 
 @media (min-width: 640px) {
   main.page-main,
   main {
-    padding-top: 6rem !important;
+    padding-top: 5.25rem !important;
   }
 }
 
