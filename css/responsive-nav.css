@@ -58,7 +58,13 @@
   padding: 0 1.25rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   background: rgba(22, 10, 33, 0.98);
+  color: #ffffff !important;
   flex-shrink: 0;
+}
+
+.mobile-nav-header a,
+.mobile-nav-header span {
+  color: #ffffff !important;
 }
 
 /* Close button styling */
